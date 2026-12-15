@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>People Database</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://alcdn.msauth.net/browser/3.26.1/js/msal-browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="config.js"></script>
+  <script defer src="javascript.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <p class="eyebrow">ONEDRIVE WORKBOOK</p>
+          <h1>People Database</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="connectionStatus" class="status-pill status-offline">
+          <span class="status-dot"></span><span id="statusText">Not connected</span>
+        </span>
+        <button id="signInBtn" class="button button-primary">Sign in with Microsoft</button>
+        <button id="signOutBtn" class="button button-quiet hidden">Sign out</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">SIMPLE CONTACT MANAGEMENT</p>
+        <h2>Manage your people, <span>in one place.</span></h2>
+        <p class="intro-copy">Add, edit, search and remove records stored in your OneDrive Excel workbook.</p>
+      </div>
+      <div class="cloud-card">
+        <div class="cloud-icon">☁</div>
+        <div><strong>Live OneDrive file</strong><small id="fileStatus">database.xlsx · not loaded</small></div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Database summary">
+      <article class="stat-card">
+        <span class="stat-label">TOTAL RECORDS</span>
+        <strong id="totalCount">—</strong>
+        <small>People in workbook</small>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">LAST ACTION</span>
+        <strong id="lastAction">Ready</strong>
+        <small id="lastActionTime">Waiting for connection</small>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">RECORD DETAILS</p>
+            <h3 id="formTitle">Add a person</h3>
+          </div>
+          <span class="form-icon">＋</span>
+        </div>
+        <form id="personForm">
+          <input type="hidden" id="recordId">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="e.g. Alex Johnson" maxlength="100" required>
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="">Select gender</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="e.g. +855 12 345 678" maxlength="30" required>
+          <div class="form-actions">
+            <button id="saveBtn" class="button button-primary button-wide" type="submit">Save person</button>
+            <button id="cancelEditBtn" class="button button-secondary hidden" type="button">Cancel</button>
+          </div>
+        </form>
+        <p class="form-note">A unique ID is generated automatically for every new person.</p>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="table-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKBOOK</p>
+            <h3>People <span id="tableCount" class="count-badge">0</span></h3>
+          </div>
+          <div class="table-tools">
+            <label class="search-box">
+              <span>⌕</span>
+              <input id="searchInput" type="search" placeholder="Search people..." aria-label="Search people">
+            </label>
+            <button id="refreshBtn" class="button button-secondary" title="Reload workbook">↻ Refresh</button>
+          </div>
+        </div>
+        <div id="message" class="message hidden" role="status"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>NAME</th><th>GENDER</th><th>PHONE NUMBER</th><th class="actions-column">ACTIONS</th></tr>
+            </thead>
+            <tbody id="peopleTable">
+              <tr><td colspan="5" class="empty-state">Sign in to load your OneDrive database.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="showingText">No records loaded</span>
+          <span class="storage-label"><span class="storage-dot"></span> Stored in OneDrive</span>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>People Database</span>
+      <span>GitHub Pages · JavaScript · OneDrive</span>
+    </footer>
+  </main>
+
+  <div id="busyOverlay" class="busy-overlay hidden">
+    <div class="busy-card"><div class="spinner"></div><strong id="busyText">Working...</strong></div>
+  </div>
+</body>
+</html>
