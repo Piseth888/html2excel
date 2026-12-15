@@ -9,7 +9,7 @@ The app looks for `database.xlsx` in the signed-in user's OneDrive root. It uses
 | id | name | gender | phone number |
 |---|---|---|---|
 
-If the workbook is not found, the app creates it automatically.
+A ready-to-use, empty `database.xlsx` workbook is included in this project. Upload `database.xlsx` to the root of the signed-in user's OneDrive, or let the app create the same empty workbook automatically on first sign-in if it is not present.
 
 ## Setup
 
